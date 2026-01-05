@@ -94,7 +94,7 @@ int run_quiz_screen(Question q, int index) {
         
         // Header na igrata
         printf("  %s+----------------------------------------+%s\n", COLOR_DIM, COLOR_RESET);
-        printf("  %s  SECURITY QUIZ // LEVEL %d / %d          %s\n", COLOR_MAIN, index, GAME_LENGTH, COLOR_RESET);
+        printf("  %s  SECURITY QUIZ // QUESTION %d of %d      %s\n", COLOR_MAIN, index, GAME_LENGTH, COLOR_RESET);
         printf("  %s+----------------------------------------+%s\n\n", COLOR_DIM, COLOR_RESET);
 
         // Samiyat vupros
@@ -110,7 +110,8 @@ int run_quiz_screen(Question q, int index) {
             }
         }
         
-        printf("\n  %s[Strelkite za murdane, ENTER za izbor]%s", COLOR_DIM, COLOR_RESET);
+        // Promenihme teksta 
+        printf("\n  %s[UP/DOWN: Select | ENTER: Confirm]%s", COLOR_DIM, COLOR_RESET);
 
         key_input = _getch(); 
 
@@ -132,7 +133,7 @@ int run_quiz_screen(Question q, int index) {
     }
 }
 
-// Ekran za kraen rezultat
+// Ekran za kraen rezultat - Opravihme vizualizaciyata
 int show_end_screen(int points, int max) {
     int cursor = 0;
     float percent = (float)points / max * 100;
@@ -143,33 +144,36 @@ int show_end_screen(int points, int max) {
     // Opredelyane na ranga spored rezultata
     if(percent == 100) {
         theme_color = COLOR_MAIN;
-        rank_text = "HACKER (GOD MODE)";
+        rank_text = "CISO (Chief Information Security Officer)";
     } else if (percent >= 80) {
         theme_color = COLOR_DIM;
-        rank_text = "SENIOR ADMIN";
+        rank_text = "SECURITY ANALYST";
     } else if (percent >= 50) {
         theme_color = COLOR_WARN;
-        rank_text = "JUNIOR USER";
+        rank_text = "JUNIOR ADMIN";
     } else {
         theme_color = COLOR_ERROR;
-        rank_text = "MALWARE VICTIM";
+        rank_text = "SYSTEM COMPROMISED";
     }
 
     while(1) {
         clean_screen();
         printf("\n");
         printf("  %s+========================================+%s\n", theme_color, COLOR_RESET);
-        printf("  %s|           REPORT COMPLETED             |%s\n", theme_color, COLOR_RESET);
+        printf("  %s|        SYSTEM SECURITY AUDIT           |%s\n", theme_color, COLOR_RESET);
         printf("  %s+========================================+%s\n\n", theme_color, COLOR_RESET);
 
-        printf("    SCORE    : %d / %d\n", points, max);
-        printf("    ACCURACY : %.0f%%\n", percent);
-        printf("    RANK     : %s%s%s\n\n", theme_color, rank_text, COLOR_RESET);
+        printf("    SCORE DETECTED : %d / %d\n", points, max);
+        printf("    INTEGRITY      : %.0f%%\n", percent);
+        printf("    ASSIGNED RANK  : %s%s%s\n\n", theme_color, rank_text, COLOR_RESET);
 
-        // Progress bar logika
-        printf("    LOADING  : [");
-        int filled = (int)(percent / 10); 
-        for(int i=0; i<10; i++) {
+        // Progress bar logika - napravih go po-dalug (20 bloka)
+        printf("    ANALYSIS : [");
+        
+        // Tuk pravim po-detailna skala (20 bloka vmesto 10)
+        int filled = (int)((percent / 100) * 20); 
+        
+        for(int i=0; i<20; i++) {
             if(i < filled) printf("%s#%s", theme_color, COLOR_RESET);
             else printf(".");
         }
@@ -178,7 +182,7 @@ int show_end_screen(int points, int max) {
         printf("  %s------------------------------------------%s\n\n", COLOR_DIM, COLOR_RESET);
 
         // Menu za restart
-        char *menu_items[] = {"RETRY SYSTEM", "LOGOUT"};
+        char *menu_items[] = {"RE-SCAN SYSTEM", "DISCONNECT"};
         
         for(int i = 0; i < 2; i++) {
             if (i == cursor) printf("      %s   %s   %s\n", COLOR_INVERT, menu_items[i], COLOR_RESET);
